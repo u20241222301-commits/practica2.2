@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="shared/head :: head"></head>
+<body>
+<div class="container">
+    <h1>Lista de Vehículos</h1>
+    <a th:href="@{/vehicle/new}">Agregar Vehículo</a>
+    <table>
+        <thead>
+            <tr>
+                <th>Placa</th>
+                <th>Entrada</th>
+                <th>Salida</th>
+                <th>Ubicación</th>
+                <th>Tipo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="v : ${vehicles}">
+                <td th:text="${v.licensePlate}"></td>
+                <td th:text="${v.entryHour}"></td>
+                <td th:text="${v.exitHour}"></td>
+                <td th:text="${v.location}"></td>
+                <td th:text="${v.type.name}"></td>
+                <td>
+                <td>
+    <span th:if="${#authorization.expression('hasRole(''ACOMODADOR'')')}">
+        <a th:href="@{/vehicle/delete/{id}(id=${v.id})}" onclick="return confirm('Eliminar?')">Eliminar</a>
+    </span>
+</td>
+                <span th:if="${#authorization.expression('hasRole(''CLIENTE'')')}">
+    <a th:href="@{/vehicle/details/{id}(id=${v.id})}">Ver detalles</a>
+</span>
+                
+                                       <a th:href="@{/vehicle/delete/{id}(id=${v.id})}" onclick="return confirm('Eliminar?')">Eliminar</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

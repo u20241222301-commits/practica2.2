@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="shared/head :: head"></head>
+<body>
+<div class="container">
+    <h1>Registrar Vehículo</h1>
+    <form th:action="@{/vehicle/save}" th:object="${vehicle}" method="post">
+        <div>
+            <label>Placa</label>
+            <input type="text" th:field="*{licensePlate}" placeholder="XXX-000"/>
+        </div>
+        <div>
+            <label>Hora Entrada</label>
+            <input type="number" th:field="*{entryHour}" min="0" max="24"/>
+        </div>
+        <div>
+            <label>Hora Salida</label>
+            <input type="number" th:field="*{exitHour}" min="0" max="24"/>
+        </div>
+        <div>
+            <label>Ubicación</label>
+            <input type="text" th:field="*{location}"/>
+        </div>
+        <div>
+            <label>Tipo</label>
+            <select th:field="*{type.name}">
+                <option>Carro</option>
+                <option>Moto</option>
+                <option>Camión</option>
+                <option>Tractomula</option>
+                <option>Cicla</option>
+                <option>Patineta</option>
+            </select>
+        </div>
+        <div th:if="${errorMsg}">
+            <p th:text="${errorMsg}" style="color:red;"></p>
+        </div>
+        <button type="submit">Guardar</button>
+    </form>
+</div>
+</body>
+</html>

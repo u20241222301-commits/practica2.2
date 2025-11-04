@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="shared/head :: head"></head>
+<body>
+<header th:replace="shared/header :: header"></header>
+
+<div class="container text-center mt-5">
+    <h1>Bienvenido al Parqueadero</h1>
+    <p>Gestiona la entrada y salida de vehículos según tu rol.</p>
+    <div class="mt-3">
+        <a class="btn btn-primary" th:href="@{/vehicle/list}">Ver Vehículos</a>
+        <a class="btn btn-success" th:if="${#authorization.expression('hasRole(''ACOMODADOR'')')}"
+           th:href="@{/vehicle/new}">Añadir Vehículo</a>
+    </div>
+</div>
+</body>
+</html>
